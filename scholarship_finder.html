@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarPath India — Eligibility Finder, Application Tracker &amp; AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(79, 70, 229, 0.35);
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block truncate">ScholarPath India</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block">Eligibility Finder &bull; Application Tracker &bull; AI Doubt Solver</span>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl" role="tablist" aria-label="Main sections">
+        <button type="button" id="nav-finder" data-tab="finder" role="tab" aria-selected="true"
+          class="tab-btn flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+          <span>Finder</span>
+        </button>
+        <button type="button" id="nav-tracker" data-tab="tracker" role="tab" aria-selected="false"
+          class="tab-btn flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+          <span>Tracker</span>
+          <span id="tracker-badge" class="ml-0.5 px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">2</span>
+        </button>
+        <button type="button" id="nav-assistant" data-tab="assistant" role="tab" aria-selected="false"
+          class="tab-btn flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
+          <span class="hidden xs:inline sm:inline">AI Assistant</span>
+          <span class="sm:hidden">AI</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: SCHOLARSHIP FINDER ==================== -->
+    <section id="view-finder" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 text-white p-5 sm:p-7 shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium backdrop-blur-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Academic Year 2026–27 &bull; Government &amp; Corporate Schemes</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight">Find Scholarships Tailored to Your Profile</h1>
+            <p class="text-indigo-100 text-sm sm:text-base">
+              Enter your marks, family income, domicile, caste category, and study level to instantly match eligible scholarships and track every application.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button type="button" id="btn-reset-filters"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              Reset Profile
+            </button>
+            <button type="button" id="btn-ask-ai-profile"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-semibold shadow-sm transition">
+              <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+              Check With AI
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eligibility Profile Filter Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-indigo-600"></i>
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">Your Eligibility Criteria</h2>
+          </div>
+          <span id="profile-summary-pill" class="text-xs font-medium text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+            College / UG &bull; 75% Marks &bull; &le; ₹2.5L &bull; West Bengal &bull; General
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- 1. Student Level -->
+          <div>
+            <label for="filter-level" class="block text-xs font-semibold text-slate-700 mb-1.5">Student Level</label>
+            <select id="filter-level" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">All Levels</option>
+              <option value="school">School (Class 1–10)</option>
+              <option value="hs">Higher Secondary (11–12)</option>
+              <option value="ug" selected>College / UG (B.A/B.Sc/B.Tech)</option>
+              <option value="pg">Postgraduate / PhD</option>
+            </select>
+          </div>
+
+          <!-- 2. Marks (%) -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="filter-marks" class="text-xs font-semibold text-slate-700">Last Exam Marks</label>
+              <span id="marks-display" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">75%</span>
+            </div>
+            <input id="filter-marks" type="range" min="35" max="100" value="75" step="1"
+              class="w-full h-2 bg-slate-200 rounded-lg accent-indigo-600 mt-2" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+              <span>35%</span>
+              <span>60%</span>
+              <span>80%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <!-- 3. Annual Family Income -->
+          <div>
+            <label for="filter-income" class="block text-xs font-semibold text-slate-700 mb-1.5">Annual Family Income</label>
+            <select id="filter-income" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="120000">Up to ₹1,20,000</option>
+              <option value="200000">Up to ₹2,00,000</option>
+              <option value="250000" selected>Up to ₹2,50,000</option>
+              <option value="450000">Up to ₹4,50,000</option>
+              <option value="800000">Up to ₹8,00,000</option>
+              <option value="1500000">Up to ₹15,00,000</option>
+              <option value="99999999">Above ₹15,00,000 (Any)</option>
+            </select>
+          </div>
+
+          <!-- 4. Domicile -->
+          <div>
+            <label for="filter-domicile" class="block text-xs font-semibold text-slate-700 mb-1.5">Domicile State</label>
+            <select id="filter-domicile" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="West Bengal" selected>West Bengal</option>
+              <option value="Other State">Other Indian State</option>
+            </select>
+          </div>
+
+          <!-- 5. Category / Caste -->
+          <div>
+            <label for="filter-caste" class="block text-xs font-semibold text-slate-700 mb-1.5">Category / Caste</label>
+            <select id="filter-caste" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="General" selected>General</option>
+              <option value="SC">SC (Scheduled Caste)</option>
+              <option value="ST">ST (Scheduled Tribe)</option>
+              <option value="OBC">OBC</option>
+              <option value="Minority">Minority (Muslim/Christian/Sikh/etc.)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Secondary Row: Special Toggles, Search & Sort -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+              <input type="checkbox" id="filter-female" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Girl Student</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+              <input type="checkbox" id="filter-pwd" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Specially-Abled (PwD &ge;40%)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+              <input type="checkbox" id="filter-show-all" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Show non-matching schemes too</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1 sm:w-56">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="filter-search" type="text" placeholder="Search scheme or provider..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <select id="filter-sort" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="match">Sort: Best Match</option>
+              <option value="amount">Sort: Highest Benefit</option>
+              <option value="marks">Sort: Lowest Marks Req.</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-sm text-slate-600">
+          Showing <span id="results-count" class="font-bold text-slate-900">0</span> scholarships matching your criteria
+        </p>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Eligible</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Criteria Not Met</span>
+        </div>
+      </div>
+
+      <!-- Scholarship Cards Grid -->
+      <div id="scholarship-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: APPLICATION TRACKER ==================== -->
+    <section id="view-tracker" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Scholarship Application Tracker</h1>
+          <p class="text-sm text-slate-600">Monitor your application stages, OTR/Application IDs, deadlines, and document readiness.</p>
+        </div>
+        <button type="button" id="btn-add-custom-tracker"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Add Custom Scholarship
+        </button>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-medium text-slate-500">Tracked Schemes</span>
+          <div id="kpi-total" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-medium text-slate-500">Submitted / Active</span>
+          <div id="kpi-active" class="text-2xl font-bold text-indigo-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-medium text-slate-500">Sanctioned / Disbursed</span>
+          <div id="kpi-approved" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-medium text-slate-500">Potential Annual Aid</span>
+          <div id="kpi-aid" class="text-2xl font-bold text-slate-900 mt-1">₹0</div>
+        </div>
+      </div>
+
+      <!-- Tracker Layout: Chart + List -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Pipeline Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <h2 class="text-base font-semibold text-slate-900 mb-1">Application Pipeline</h2>
+          <p class="text-xs text-slate-500 mb-4">Breakdown of your tracked scholarships by current status</p>
+          <div class="relative h-64 w-full">
+            <canvas id="tracker-chart"></canvas>
+          </div>
+          <div id="tracker-chart-empty" class="hidden text-center text-sm text-slate-400 py-12">
+            Add scholarships from the Finder to view your pipeline chart.
+          </div>
+        </div>
+
+        <!-- Tracked Items List -->
+        <div class="lg:col-span-2 space-y-4" id="tracker-list">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AI SCHOLARSHIP ASSISTANT ==================== -->
+    <section id="view-assistant" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[calc(100vh-11rem)] min-h-[520px]">
+        <!-- Chat Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="font-bold text-base sm:text-lg">ScholarPath AI Doubt Assistant</h1>
+              <p class="text-xs text-indigo-100">Ask about eligibility, documents, NSP OTR, SVMCM, OASIS, Aikyashree, or renewal rules</p>
+            </div>
+          </div>
+          <button type="button" id="btn-clear-chat"
+            class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-medium transition">
+            Clear Chat
+          </button>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+          <span class="text-xs font-semibold text-slate-500 shrink-0">Quick Ask:</span>
+          <button type="button" data-prompt="Which scholarships am I eligible for based on my current profile?"
+            class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 text-xs font-medium text-slate-700 transition">
+            Check my eligibility
+          </button>
+          <button type="button" data-prompt="Can I apply for two scholarships at the same time?"
+            class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 text-xs font-medium text-slate-700 transition">
+            Two scholarships together?
+          </button>
+          <button type="button" data-prompt="What is NSP OTR and how do I register?"
+            class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 text-xs font-medium text-slate-700 transition">
+            NSP OTR guide
+          </button>
+          <button type="button" data-prompt="What documents are required for SVMCM scholarship?"
+            class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 text-xs font-medium text-slate-700 transition">
+            SVMCM documents
+          </button>
+          <button type="button" data-prompt="Why is Aadhaar bank seeding (NPCI) needed?"
+            class="quick-prompt shrink-0 px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-indigo-400 text-xs font-medium text-slate-700 transition">
+            Aadhaar NPCI seeding
+          </button>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 chat-scroll bg-slate-50/50">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Input Bar -->
+        <form id="chat-form" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2.5">
+          <input id="chat-input" type="text" autocomplete="off"
+            placeholder="Ask any doubt (e.g., 'Am I eligible for SVMCM with 62% marks?' or 'OASIS income limit')..."
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
+            <span>Send</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-provider" class="text-xs font-semibold text-indigo-600 uppercase tracking-wide"></span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5"></h3>
+        </div>
+        <button type="button" id="modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <a id="modal-portal-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition">
+          <span>Official Portal</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modal-ask-ai"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            Ask AI About This
+          </button>
+          <button type="button" id="modal-track-btn"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
+            <span>Add to Tracker</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM TRACKER MODAL ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="custom-modal-title" class="text-lg font-bold text-slate-900">Track Custom Scholarship</h3>
+        <button type="button" id="custom-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="custom-tracker-form" class="p-6 space-y-4">
+        <div>
+          <label for="custom-name" class="block text-xs font-semibold text-slate-700 mb-1">Scholarship Name *</label>
+          <input id="custom-name" type="text" required placeholder="e.g., Tata Capital Pankh Scholarship"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="custom-provider" class="block text-xs font-semibold text-slate-700 mb-1">Provider / Organization *</label>
+          <input id="custom-provider" type="text" required placeholder="e.g., Tata Capital"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="custom-amount" class="block text-xs font-semibold text-slate-700 mb-1">Annual Benefit (₹)</label>
+            <input id="custom-amount" type="number" min="0" value="15000"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="custom-deadline" class="block text-xs font-semibold text-slate-700 mb-1">Deadline</label>
+            <input id="custom-deadline" type="date"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="custom-url" class="block text-xs font-semibold text-slate-700 mb-1">Portal URL (Optional)</label>
+          <input id="custom-url" type="url" placeholder="https://..."
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="custom-cancel" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Add to Tracker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Updated!</span>
+  </div>
+
+  <script>
+    // ==================== GROUNDED SCHOLARSHIP DATASET ====================
+    const SCHOLARSHIPS = [
+      {
+        id: 'svmcm',
+        name: 'Swami Vivekananda Merit-cum-Means (SVMCM)',
+        provider: 'Government of West Bengal',
+        levels: ['hs', 'ug', 'pg'],
+        levelLabel: 'Class 11–12, UG, PG & PhD',
+        minMarks: 60,
+        marksNote: '60% in Madhyamik/HS for HS & UG; 53% for PG General; 55% for PG Engineering',
+        maxIncome: 250000,
+        incomeLabel: 'Up to ₹2,50,000/yr',
+        domicile: ['West Bengal'],
+        domicileLabel: 'West Bengal',
+        castes: ['General', 'SC', 'ST', 'OBC'],
+        casteLabel: 'General, SC, ST, OBC (Minorities via WBMDFC)',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: '₹1,000 – ₹8,000/month',
+        maxAnnualValue: 96000,
+        portalUrl: 'https://svmcm.wb.gov.in/',
+        helpline: '1800-102-8014',
+        summary: 'Flagship West Bengal merit-cum-means scholarship for meritorious students from low-income families studying in WB institutions.',
+        documents: [
+          'Madhyamik & last qualifying marksheet (both sides)',
+          'Current course admission receipt',
+          'Family income certificate (Model Performa)',
+          'WB Domicile proof (Aadhaar / Voter ID / Ration Card)',
+          'Student bank passbook (1st page with IFSC)'
+        ],
+        renewalRule: 'Apply for renewal within 1 month of promotion to next class with 60% (HS/UG) or 50% (PG) marks in first attempt.'
+      },
+      {
+        id: 'oasis',
+        name: 'OASIS Pre-Matric & Post-Matric Scholarship',
+        provider: 'BCW & Tribal Dev Dept, Govt. of West Bengal',
+        levels: ['school', 'hs', 'ug', 'pg'],
+        levelLabel: 'Class 9–10, 11–12, UG, PG & PhD',
+        minMarks: 40,
+        marksNote: 'Passed previous annual examination',
+        maxIncome: 250000,
+        incomeLabel: 'Up to ₹2,50,000/yr',
+        domicile: ['West Bengal'],
+        domicileLabel: 'West Bengal',
+        castes: ['SC', 'ST', 'OBC'],
+        casteLabel: 'SC, ST, OBC',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: '₹2,500 – ₹20,000/year',
+        maxAnnualValue: 20000,
+        portalUrl: 'https://oasis.gov.in/',
+        helpline: '+91-8420023311',
+        summary: 'Unified West Bengal portal for SC, ST, and OBC students covering Pre-Matric (Class 9–10) and Post-Matric (Class 11 to PhD) tuition & maintenance.',
+        documents: [
+          'SC / ST / OBC Caste Certificate',
+          'Annual family income certificate',
+          'West Bengal domicile proof & Aadhaar',
+          'Previous exam marksheet & fee receipt',
+          'Aadhaar-seeded bank account (NPCI DBT enabled)'
+        ],
+        renewalRule: 'Yearly renewal required with passing marks in previous exam and required attendance.'
+      },
+      {
+        id: 'aikyashree',
+        name: 'Aikyashree Scholarship (WBMDFC)',
+        provider: 'West Bengal Minorities\' Dev & Finance Corp',
+        levels: ['school', 'hs', 'ug', 'pg'],
+        levelLabel: 'Class 1–10, 11–12, UG & PG',
+        minMarks: 50,
+        marksNote: '50% for Pre/Post-Matric & TSP; 60% for SVMCM Minority (53% PG)',
+        maxIncome: 250000,
+        incomeLabel: 'Up to ₹2,00,000 (Post-Matric) / ₹2,50,000 (MCM)',
+        domicile: ['West Bengal'],
+        domicileLabel: 'West Bengal',
+        castes: ['Minority'],
+        casteLabel: 'Minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: 'Up to ₹60,000/year',
+        maxAnnualValue: 60000,
+        portalUrl: 'https://wbmdfc.org/',
+        helpline: '1800-120-2130',
+        summary: 'Supports students from West Bengal\'s six notified minority communities across Pre-Matric, Post-Matric, Merit-cum-Means, and SVMCM.',
+        documents: [
+          'Minority community declaration / certificate',
+          'Last qualifying exam marksheet',
+          'Family income certificate',
+          'WB Domicile proof & Aadhaar card',
+          'Active KYC-verified student bank account'
+        ],
+        renewalRule: 'Not renewed if the student fails in any year or changes institute/course mid-tenure.'
+      },
+      {
+        id: 'kanyashree',
+        name: 'Kanyashree Prakalpa (K1, K2 & K3)',
+        provider: 'Dept. of Women & Child Dev, Govt. of WB',
+        levels: ['school', 'hs', 'ug', 'pg'],
+        levelLabel: 'Class 8–12 (K1), Age 18+ (K2), PG (K3)',
+        minMarks: 45,
+        marksNote: 'Enrolled in school/college (K1/K2); 45% in UG for K3 PG',
+        maxIncome: 120000,
+        incomeLabel: 'Up to ₹1,20,000/yr (waived for PwD/orphan)',
+        domicile: ['West Bengal'],
+        domicileLabel: 'West Bengal',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories (Unmarried Girl Students)',
+        femaleOnly: true,
+        pwdOnly: false,
+        amountLabel: '₹1,000/yr (K1), ₹25,000 (K2), ₹2,500/mo (K3)',
+        maxAnnualValue: 30000,
+        portalUrl: 'https://wbkanyashree.gov.in/',
+        helpline: 'Through School / College Nodal Teacher',
+        summary: 'Conditional cash transfer empowering unmarried girl students in West Bengal from school through postgraduate studies.',
+        documents: [
+          'Age proof (Birth Certificate / Admit Card)',
+          'Unmarried status declaration',
+          'Single-holder bank passbook in student\'s name',
+          'School / College enrollment certificate',
+          'Family income certificate & Aadhaar'
+        ],
+        renewalRule: 'K1/K2 processed via institution nodal teacher; K3 applied online on SVMCM portal using K2 ID.'
+      },
+      {
+        id: 'csss',
+        name: 'PM-USP Central Sector Scheme (CSSS)',
+        provider: 'Ministry of Education, Govt. of India (NSP)',
+        levels: ['ug', 'pg'],
+        levelLabel: 'College (UG & PG Regular Courses)',
+        minMarks: 80,
+        marksNote: 'Above 80th percentile in Class 12 Board Exam',
+        maxIncome: 450000,
+        incomeLabel: 'Up to ₹4,50,000/yr',
+        domicile: ['West Bengal', 'Other State'],
+        domicileLabel: 'All India',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories (50% earmarked for girls)',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: '₹12,000/yr (UG) – ₹20,000/yr (PG)',
+        maxAnnualValue: 20000,
+        portalUrl: 'https://scholarships.gov.in/',
+        helpline: '0120-6619540 (NSP)',
+        summary: 'Central merit-cum-means scholarship for top 80th percentile Class 12 students pursuing regular college or university degrees.',
+        documents: [
+          'NSP One-Time Registration (OTR) 14-digit ID',
+          'Class 12th Board Marksheet',
+          'Family Income Certificate',
+          'Category / Caste Certificate (if applicable)',
+          'Aadhaar-seeded bank account'
+        ],
+        renewalRule: 'Requires at least 50% marks in annual exam and 75% attendance each year.'
+      },
+      {
+        id: 'pragati',
+        name: 'AICTE Pragati Scholarship for Girl Students',
+        provider: 'AICTE, Ministry of Education (NSP)',
+        levels: ['ug'],
+        levelLabel: 'Technical Degree (B.Tech) / Diploma',
+        minMarks: 50,
+        marksNote: 'Admitted to 1st/2nd year (lateral) AICTE-approved Degree/Diploma',
+        maxIncome: 800000,
+        incomeLabel: 'Up to ₹8,00,000/yr',
+        domicile: ['West Bengal', 'Other State'],
+        domicileLabel: 'All India',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories (Girl Students Only)',
+        femaleOnly: true,
+        pwdOnly: false,
+        amountLabel: '₹50,000/year (up to 4 years)',
+        maxAnnualValue: 50000,
+        portalUrl: 'https://scholarships.gov.in/',
+        helpline: '011-29581000 (AICTE)',
+        summary: 'Supports up to two girl children per family pursuing AICTE-approved technical degree or diploma courses.',
+        documents: [
+          'NSP OTR ID & Aadhaar Card',
+          'Class 10th & 12th / ITI Marksheets',
+          'College admission & tuition fee receipt',
+          'Family Income Certificate (< ₹8L)',
+          'Parent declaration (max 2 girls per family)'
+        ],
+        renewalRule: 'Annual renewal subject to passing all subjects and promotion to next academic year.'
+      },
+      {
+        id: 'saksham',
+        name: 'AICTE Saksham Scholarship',
+        provider: 'AICTE, Ministry of Education',
+        levels: ['ug'],
+        levelLabel: 'Technical Degree / Diploma',
+        minMarks: 50,
+        marksNote: 'Admitted to AICTE-approved Technical Degree/Diploma',
+        maxIncome: 800000,
+        incomeLabel: 'Up to ₹8,00,000/yr',
+        domicile: ['West Bengal', 'Other State'],
+        domicileLabel: 'All India',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories (PwD ≥ 40%)',
+        femaleOnly: false,
+        pwdOnly: true,
+        amountLabel: '₹50,000/year',
+        maxAnnualValue: 50000,
+        portalUrl: 'https://fellowship.aicte.gov.in/',
+        helpline: '011-29581000 (AICTE)',
+        summary: 'Financial assistance for specially-abled students (≥40% disability) pursuing technical degree or diploma education.',
+        documents: [
+          'UDID Card / Disability Certificate (≥ 40%)',
+          'Class 10th & 12th Marksheets',
+          'AICTE-approved institution admission proof',
+          'Family Income Certificate (< ₹8L)',
+          'Aadhaar-linked bank passbook'
+        ],
+        renewalRule: 'Renewed annually upon promotion to the next year of the technical course.'
+      },
+      {
+        id: 'inspire',
+        name: 'INSPIRE Scholarship for Higher Education (SHE)',
+        provider: 'Dept. of Science & Technology (DST), Govt. of India',
+        levels: ['ug'],
+        levelLabel: 'UG/Int. M.Sc. in Basic & Natural Sciences',
+        minMarks: 90,
+        marksNote: 'Top 1% in Class 12 Board OR JEE/NEET Top 10,000 rank',
+        maxIncome: 99999999,
+        incomeLabel: 'No Income Limit',
+        domicile: ['West Bengal', 'Other State'],
+        domicileLabel: 'All India',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories (Merit-Based)',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: '₹80,000/year (₹60k + ₹20k mentorship)',
+        maxAnnualValue: 80000,
+        portalUrl: 'https://www.online-inspire.gov.in/',
+        helpline: 'inspire.prog-dst@nic.in',
+        summary: 'Premier national science scholarship for top 1% Class 12 scorers pursuing B.Sc., B.S., or Integrated M.Sc. in Natural & Basic Sciences.',
+        documents: [
+          'Class 12th Marksheet & Board Advisory Note (Top 1%)',
+          'Endorsement Certificate from College Principal',
+          'Class 10th Marksheet (Date of Birth proof)',
+          'SBI Bank Account Passbook in student\'s name'
+        ],
+        renewalRule: 'Must maintain ≥60% marks or ≥7.0 GPA in first attempt every year; cannot hold another scholarship.'
+      },
+      {
+        id: 'reliance',
+        name: 'Reliance Foundation Undergraduate Scholarship',
+        provider: 'Reliance Foundation',
+        levels: ['ug'],
+        levelLabel: '1st Year UG (Any Stream)',
+        minMarks: 60,
+        marksNote: 'Minimum 60% in Class 12 + online aptitude test',
+        maxIncome: 1500000,
+        incomeLabel: 'Up to ₹15,00,000/yr (preference < ₹2.5L)',
+        domicile: ['West Bengal', 'Other State'],
+        domicileLabel: 'All India',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: 'Up to ₹2,00,000 (over degree)',
+        maxAnnualValue: 66000,
+        portalUrl: 'https://www.scholarships.reliancefoundation.org/',
+        helpline: 'RF.UGScholarships@reliancefoundation.org',
+        summary: 'Merit-cum-means corporate scholarship supporting 5,000 first-year undergraduate students across India in any stream.',
+        documents: [
+          'Class 10th & 12th Marksheets',
+          'College admission proof / Bonafide certificate',
+          'Family Income Proof',
+          'Aadhaar Card & Passport photo',
+          'Aptitude Test completion'
+        ],
+        renewalRule: 'Continued annually based on academic progression and foundation engagement.'
+      },
+      {
+        id: 'hdfc',
+        name: 'HDFC Bank Parivartan\'s ECSS Scholarship',
+        provider: 'HDFC Bank CSR',
+        levels: ['school', 'hs', 'ug', 'pg'],
+        levelLabel: 'Class 1–12, Diploma, UG & PG',
+        minMarks: 55,
+        marksNote: 'Minimum 55% in previous qualifying exam',
+        maxIncome: 250000,
+        incomeLabel: 'Up to ₹2,50,000/yr',
+        domicile: ['West Bengal', 'Other State'],
+        domicileLabel: 'All India',
+        castes: ['General', 'SC', 'ST', 'OBC', 'Minority'],
+        casteLabel: 'All Categories (Crisis/Need-Based)',
+        femaleOnly: false,
+        pwdOnly: false,
+        amountLabel: '₹15,000 – ₹75,000/year',
+        maxAnnualValue: 75000,
+        portalUrl: 'https://www.parivartanecss.com/',
+        helpline: 'Buddy4Study / Parivartan ECSS Portal',
+        summary: 'Supports meritorious and underprivileged students (especially those facing family/financial crisis) from Class 1 to PG.',
+        documents: [
+          'Previous year marksheet (≥55%)',
+          'Identity & Address proof (Aadhaar)',
+          'Current year admission / fee receipt',
+          'Family income proof & crisis proof (if applicable)',
+          'Student bank passbook'
+        ],
+        renewalRule: 'One-year scholarship; eligible students may re-apply in subsequent cycles.'
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'scholarpath_tracker_v1';
+    const STAGES = ['Saved', 'Documents Ready', 'Applied', 'Institute Verified', 'Sanctioned', 'Disbursed'];
+    const STAGE_COLORS = {
+      'Saved': '#94a3b8',
+      'Documents Ready': '#f59e0b',
+      'Applied': '#4f46e5',
+      'Institute Verified': '#0ea5e9',
+      'Sanctioned': '#10b981',
+      'Disbursed': '#059669'
+    };
+
+    const DEFAULT_TRACKED = [
+      {
+        id: 'svmcm',
+        name: 'Swami Vivekananda Merit-cum-Means (SVMCM)',
+        provider: 'Government of West Bengal',
+        maxAnnualValue: 96000,
+        amountLabel: '₹1,000 – ₹8,000/month',
+        portalUrl: 'https://svmcm.wb.gov.in/',
+        stage: 'Documents Ready',
+        appId: 'WB-SVMCM-2026-Pending',
+        deadline: '2026-12-31',
+        notes: 'Need BDO/Gazetted Officer signature on income certificate.',
+        docs: [
+          { label: 'Madhyamik & HS Marksheets (both sides)', done: true },
+          { label: 'College Admission Receipt', done: true },
+          { label: 'Family Income Certificate', done: false },
+          { label: 'WB Domicile Proof & Bank Passbook', done: true }
+        ]
+      },
+      {
+        id: 'csss',
+        name: 'PM-USP Central Sector Scheme (CSSS)',
+        provider: 'Ministry of Education, Govt. of India (NSP)',
+        maxAnnualValue: 20000,
+        amountLabel: '₹12,000/yr (UG) – ₹20,000/yr (PG)',
+        portalUrl: 'https://scholarships.gov.in/',
+        stage: 'Applied',
+        appId: 'NSP-OTR-2026-849201',
+        deadline: '2026-11-30',
+        notes: 'Submitted on NSP; waiting for college nodal officer verification.',
+        docs: [
+          { label: 'NSP 14-digit OTR ID', done: true },
+          { label: 'Class 12th Marksheet', done: true },
+          { label: 'Family Income Certificate', done: true },
+          { label: 'Aadhaar-seeded Bank Account', done: true }
+        ]
+      }
+    ];
+
+    let trackedItems = [];
+    let currentTab = 'finder';
+    let activeModalScholarshipId = null;
+    let trackerChartInstance = null;
+    let chatHistory = [
+      {
+        role: 'ai',
+        html: `Hi! I'm your <strong>ScholarPath AI Assistant</strong>. I can check your eligibility against your current profile, explain documents for <strong>SVMCM, OASIS, Aikyashree, Kanyashree, or NSP</strong>, and clear any scholarship doubts. What would you like to know?`
+      }
+    ];
+
+    function loadTracker() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            trackedItems = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback to default in-memory state if storage is blocked
+      }
+      trackedItems = JSON.parse(JSON.stringify(DEFAULT_TRACKED));
+    }
+
+    function saveTracker() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trackedItems));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // ==================== PROFILE & ELIGIBILITY LOGIC ====================
+    function getProfile() {
+      return {
+        level: document.getElementById('filter-level').value,
+        marks: Number(document.getElementById('filter-marks').value),
+        income: Number(document.getElementById('filter-income').value),
+        domicile: document.getElementById('filter-domicile').value,
+        caste: document.getElementById('filter-caste').value,
+        female: document.getElementById('filter-female').checked,
+        pwd: document.getElementById('filter-pwd').checked,
+        showAll: document.getElementById('filter-show-all').checked,
+        search: document.getElementById('filter-search').value.trim().toLowerCase(),
+        sort: document.getElementById('filter-sort').value
+      };
+    }
+
+    function evaluateEligibility(sch, profile) {
+      const reasons = [];
+
+      if (profile.level !== 'all' && !sch.levels.includes(profile.level)) {
+        reasons.push(`For ${sch.levelLabel}`);
+      }
+      if (profile.marks < sch.minMarks) {
+        reasons.push(`Needs ≥${sch.minMarks}% marks`);
+      }
+      if (profile.income > sch.maxIncome) {
+        reasons.push(`Income limit ₹${(sch.maxIncome / 100000).toFixed(1)}L`);
+      }
+      if (!sch.domicile.includes(profile.domicile)) {
+        reasons.push(`${sch.domicileLabel} domicile only`);
+      }
+      if (!sch.castes.includes(profile.caste)) {
+        reasons.push(`For ${sch.casteLabel}`);
+      }
+      if (sch.femaleOnly && !profile.female) {
+        reasons.push('Girl students only');
+      }
+      if (sch.pwdOnly && !profile.pwd) {
+        reasons.push('Requires ≥40% PwD');
+      }
+
+      return {
+        eligible: reasons.length === 0,
+        reasons
+      };
+    }
+
+    function formatIncomeLabel(val) {
+      if (val >= 99999999) return 'Any Income';
+      if (val >= 100000) return `≤ ₹${(val / 100000).toFixed(val % 100000 === 0 ? 0 : 1)}L`;
+      return `≤ ₹${val.toLocaleString('en-IN')}`;
+    }
+
+    function updateProfilePill(p) {
+      const levelNames = {
+        all: 'All Levels',
+        school: 'School (1–10)',
+        hs: 'Class 11–12',
+        ug: 'College / UG',
+        pg: 'PG / PhD'
+      };
+      const extras = [];
+      if (p.female) extras.push('Girl Student');
+      if (p.pwd) extras.push('PwD');
+      const extraStr = extras.length ? ` &bull; ${extras.join(' &bull; ')}` : '';
+      document.getElementById('profile-summary-pill').innerHTML =
+        `${levelNames[p.level]} &bull; ${p.marks}% Marks &bull; ${formatIncomeLabel(p.income)} &bull; ${p.domicile} &bull; ${p.caste}${extraStr}`;
+    }
+
+    function renderFinder() {
+      const p = getProfile();
+      document.getElementById('marks-display').textContent = `${p.marks}%`;
+      updateProfilePill(p);
+
+      let evaluated = SCHOLARSHIPS.map(sch => ({
+        sch,
+        evalResult: evaluateEligibility(sch, p)
+      }));
+
+      if (p.search) {
+        evaluated = evaluated.filter(item =>
+          item.sch.name.toLowerCase().includes(p.search) ||
+          item.sch.provider.toLowerCase().includes(p.search) ||
+          item.sch.summary.toLowerCase().includes(p.search)
+        );
+      }
+
+      if (!p.showAll) {
+        evaluated = evaluated.filter(item => item.evalResult.eligible);
+      }
+
+      if (p.sort === 'amount') {
+        evaluated.sort((a, b) => b.sch.maxAnnualValue - a.sch.maxAnnualValue);
+      } else if (p.sort === 'marks') {
+        evaluated.sort((a, b) => a.sch.minMarks - b.sch.minMarks);
+      } else {
+        evaluated.sort((a, b) => Number(b.evalResult.eligible) - Number(a.evalResult.eligible) || b.sch.maxAnnualValue - a.sch.maxAnnualValue);
+      }
+
+      document.getElementById('results-count').textContent = evaluated.length;
+
+      const grid = document.getElementById('scholarship-grid');
+      if (evaluated.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+              <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">No exact matches for this combination</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">
+              Try toggling <strong>"Show non-matching schemes too"</strong> to see which single criterion is blocking a scholarship, or adjust your marks/income filter.
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = evaluated.map(({ sch, evalResult }) => {
+        const isTracked = trackedItems.some(t => t.id === sch.id);
+        const badgeHtml = evalResult.eligible
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Eligible
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Not Eligible
+             </span>`;
+
+        const mismatchNote = !evalResult.eligible
+          ? `<div class="mt-2 px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-200/70 text-xs text-amber-800">
+               <strong>Missing:</strong> ${evalResult.reasons.join(' &bull; ')}
+             </div>`
+          : '';
+
+        return `
+          <article class="bg-white rounded-2xl border ${evalResult.eligible ? 'border-slate-200' : 'border-slate-200/80 opacity-90'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-[11px] font-semibold text-indigo-600 uppercase tracking-wide">${sch.provider}</span>
+                ${badgeHtml}
+              </div>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${sch.name}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${sch.summary}</p>
+              ${mismatchNote}
+
+              <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-400 block text-[10px] uppercase font-semibold">Benefit</span>
+                  <span class="font-bold text-slate-900">${sch.amountLabel}</span>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-400 block text-[10px] uppercase font-semibold">Min Marks</span>
+                  <span class="font-bold text-slate-900">${sch.minMarks}%+</span>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-400 block text-[10px] uppercase font-semibold">Income Cap</span>
+                  <span class="font-semibold text-slate-800">${formatIncomeLabel(sch.maxIncome)}</span>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5">
+                  <span class="text-slate-400 block text-[10px] uppercase font-semibold">Domicile</span>
+                  <span class="font-semibold text-slate-800">${sch.domicileLabel}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" data-action="details" data-id="${sch.id}"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                Details
+              </button>
+              <button type="button" data-action="track" data-id="${sch.id}"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                  isTracked
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                }">
+                <i data-lucide="${isTracked ? 'check' : 'bookmark-plus'}" class="w-3.5 h-3.5"></i>
+                ${isTracked ? 'Tracked' : 'Track'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // ==================== TRACKER LOGIC ====================
+    function toggleTrackScholarship(id) {
+      const idx = trackedItems.findIndex(t => t.id === id);
+      if (idx >= 0) {
+        trackedItems.splice(idx, 1);
+        showToast('Removed from Application Tracker');
+      } else {
+        const sch = SCHOLARSHIPS.find(s => s.id === id);
+        if (!sch) return;
+        trackedItems.unshift({
+          id: sch.id,
+          name: sch.name,
+          provider: sch.provider,
+          maxAnnualValue: sch.maxAnnualValue,
+          amountLabel: sch.amountLabel,
+          portalUrl: sch.portalUrl,
+          stage: 'Saved',
+          appId: '',
+          deadline: '2026-12-31',
+          notes: '',
+          docs: sch.documents.map(d => ({ label: d, done: false }))
+        });
+        showToast(`Added "${sch.name}" to Tracker`);
+      }
+      saveTracker();
+      updateTrackerBadge();
+      renderFinder();
+      renderTracker();
+    }
+
+    function updateTrackerBadge() {
+      document.getElementById('tracker-badge').textContent = trackedItems.length;
+    }
+
+    function renderTracker() {
+      updateTrackerBadge();
+      const total = trackedItems.length;
+      const active = trackedItems.filter(t => ['Applied', 'Institute Verified'].includes(t.stage)).length;
+      const approved = trackedItems.filter(t => ['Sanctioned', 'Disbursed'].includes(t.stage)).length;
+      const totalAid = trackedItems.reduce((sum, t) => sum + (Number(t.maxAnnualValue) || 0), 0);
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-active').textContent = active;
+      document.getElementById('kpi-approved').textContent = approved;
+      document.getElementById('kpi-aid').textContent = `₹${totalAid.toLocaleString('en-IN')}`;
+
+      renderTrackerChart();
+
+      const list = document.getElementById('tracker-list');
+      if (trackedItems.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+              <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">Your tracker is empty</h3>
+            <p class="text-sm text-slate-500">Click <strong>Track</strong> on any scholarship in the Finder or add a custom scheme above.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      list.innerHTML = trackedItems.map(item => {
+        const doneDocs = item.docs.filter(d => d.done).length;
+        const docPct = item.docs.length ? Math.round((doneDocs / item.docs.length) * 100) : 100;
+
+        const stageOptions = STAGES.map(st =>
+          `<option value="${st}" ${item.stage === st ? 'selected' : ''}>${st}</option>`
+        ).join('');
+
+        const docsHtml = item.docs.map((d, dIdx) => `
+          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" data-tracker-doc="${item.id}" data-doc-idx="${dIdx}" ${d.done ? 'checked' : ''}
+              class="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <span class="${d.done ? 'line-through text-slate-400' : ''}">${d.label}</span>
+          </label>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-semibold text-indigo-600 uppercase tracking-wide">${item.provider}</span>
+                <h3 class="text-base font-bold text-slate-900">${item.name}</h3>
+                <span class="text-xs font-medium text-emerald-700">${item.amountLabel}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${item.portalUrl ? `
+                  <a href="${item.portalUrl}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700">
+                    Portal <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>` : ''}
+                <button type="button" data-remove-tracker="${item.id}"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Remove tracked item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Application Stage</label>
+                <select data-tracker-field="stage" data-tracker-id="${item.id}"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  ${stageOptions}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Application / OTR ID</label>
+                <input type="text" data-tracker-field="appId" data-tracker-id="${item.id}" value="${item.appId || ''}"
+                  placeholder="Enter ID after applying"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Deadline / Follow-up</label>
+                <input type="date" data-tracker-field="deadline" data-tracker-id="${item.id}" value="${item.deadline || ''}"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Notes / Next Step</label>
+              <input type="text" data-tracker-field="notes" data-tracker-id="${item.id}" value="${item.notes || ''}"
+                placeholder="e.g., Submitted hard copy to college office..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            ${item.docs.length ? `
+              <div class="pt-3 border-t border-slate-100 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-700">Document Checklist (${doneDocs}/${item.docs.length})</span>
+                  <span class="font-bold text-indigo-600">${docPct}% Ready</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-indigo-600 transition-all duration-300" style="width: ${docPct}%"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                  ${docsHtml}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderTrackerChart() {
+      const canvas = document.getElementById('tracker-chart');
+      const emptyEl = document.getElementById('tracker-chart-empty');
+      if (trackedItems.length === 0) {
+        canvas.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        if (trackerChartInstance) {
+          trackerChartInstance.destroy();
+          trackerChartInstance = null;
+        }
+        return;
+      }
+
+      canvas.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      const counts = STAGES.map(st => trackedItems.filter(t => t.stage === st).length);
+      const nonZeroLabels = [];
+      const nonZeroData = [];
+      const nonZeroColors = [];
+
+      STAGES.forEach((st, i) => {
+        if (counts[i] > 0) {
+          nonZeroLabels.push(st);
+          nonZeroData.push(counts[i]);
+          nonZeroColors.push(STAGE_COLORS[st]);
+        }
+      });
+
+      if (trackerChartInstance) {
+        trackerChartInstance.destroy();
+      }
+
+      trackerChartInstance = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: nonZeroLabels,
+          datasets: [{
+            data: nonZeroData,
+            backgroundColor: nonZeroColors,
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 10,
+                padding: 12,
+                font: { size: 11, family: 'Inter' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== AI DOUBT ASSISTANT ENGINE ====================
+    function generateAIReply(query) {
+      const q = query.toLowerCase();
+      const p = getProfile();
+
+      // 1. Personalized eligibility check
+      if (q.includes('eligible for') || q.includes('which scholarship') || q.includes('my profile') || q.includes('check my')) {
+        const matched = SCHOLARSHIPS.filter(s => evaluateEligibility(s, p).eligible);
+        if (matched.length === 0) {
+          return `Based on your current profile (<strong>${p.marks}% marks, ${formatIncomeLabel(p.income)}, ${p.domicile}, ${p.caste}</strong>), no exact matches were found. Try enabling <em>"Show non-matching schemes too"</em> in the Finder tab to see which single requirement is holding you back.`;
+        }
+        const list = matched.map(s =>
+          `<li><strong>${s.name}</strong> (${s.amountLabel}) &mdash; <a href="${s.portalUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Official Portal</a></li>`
+        ).join('');
+        return `Based on your current profile (<strong>${p.marks}% marks, ${formatIncomeLabel(p.income)}, ${p.domicile}, ${p.caste}</strong>), you are eligible for <strong>${matched.length} scholarship(s)</strong>:<ul class="list-disc pl-5 mt-2 space-y-1">${list}</ul>`;
+      }
+
+      // 2. Two scholarships together
+      if (q.includes('two scholarship') || q.includes('multiple') || q.includes('both') || q.includes('together')) {
+        return `<strong>Can you hold two scholarships together?</strong><br>
+        &bull; <strong>NSP (AY 2026–27 Rule):</strong> On the <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">National Scholarship Portal</a>, you can apply for <strong>one merit-based</strong> scheme plus <strong>one or more welfare-based</strong> schemes (subject to each scheme's rules).<br>
+        &bull; <strong>Strict Exclusivity:</strong> <strong>SVMCM</strong>, <strong>OASIS</strong>, <strong>Aikyashree</strong>, <strong>PM-USP CSSS</strong>, and <strong>INSPIRE SHE</strong> strictly prohibit availing another government scholarship simultaneously for the same course. Always check the scheme guidelines before submitting a second form.`;
+      }
+
+      // 3. NSP OTR
+      if (q.includes('otr') || q.includes('one time registration') || q.includes('nsp')) {
+        return `<strong>NSP One-Time Registration (OTR):</strong><br>
+        From AY 2024–25 onwards, a <strong>14-digit OTR ID</strong> is mandatory to apply for any scheme on <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">scholarships.gov.in</a>.<br>
+        1. Click <em>Apply for OTR</em> on NSP and verify your mobile number.<br>
+        2. Complete Aadhaar e-KYC.<br>
+        3. Download the <strong>NSP OTR App</strong> + <strong>Aadhaar FaceRD App</strong> to complete face authentication and generate your permanent 14-digit OTR ID.`;
+      }
+
+      // 4. Aadhaar NPCI seeding
+      if (q.includes('npci') || q.includes('seeding') || q.includes('aadhaar') || q.includes('bank')) {
+        return `<strong>Why Aadhaar-Bank Seeding (NPCI Mapper) matters:</strong><br>
+        Government scholarships (SVMCM, OASIS, NSP CSSS, Pragati) transfer funds via <strong>DBT (Direct Benefit Transfer)</strong>.<br>
+        &bull; The bank account <strong>must be in the student's own name</strong> (not a joint account).<br>
+        &bull; Your name spelling on Aadhaar, Bank Passbook, and Application Form must match <strong>letter-for-letter</strong>.<br>
+        &bull; Visit your bank branch and ask to enable <strong>NPCI Aadhaar Mapping / DBT</strong>.`;
+      }
+
+      // 5. SVMCM specific
+      if (q.includes('svmcm') || q.includes('vivekananda')) {
+        return `<strong>Swami Vivekananda Merit-cum-Means (SVMCM) Quick Guide:</strong><br>
+        &bull; <strong>Eligibility:</strong> WB domicile, family income <strong>&le; ₹2,50,000/yr</strong>, studying in a WB institution.<br>
+        &bull; <strong>Marks:</strong> &ge;60% in Madhyamik/HS (for HS &amp; UG), &ge;53% for PG General, &ge;55% for PG Engineering.<br>
+        &bull; <strong>Documents:</strong> Marksheets (both sides), Admission receipt, Model Performa Income Certificate, WB Domicile (Aadhaar/Voter/Ration), and Bank Passbook.<br>
+        &bull; <strong>Portal:</strong> <a href="https://svmcm.wb.gov.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">svmcm.wb.gov.in</a> (Helpline: 1800-102-8014).<br>
+        &bull; <em>Note:</em> Minority students apply for SVMCM through the <a href="https://wbmdfc.org/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">WBMDFC Aikyashree portal</a>.`;
+      }
+
+      // 6. OASIS specific
+      if (q.includes('oasis')) {
+        return `<strong>OASIS Scholarship (WB SC/ST/OBC):</strong><br>
+        &bull; <strong>Who can apply:</strong> SC, ST, and OBC students domiciled in West Bengal (Class 9 to PhD).<br>
+        &bull; <strong>Income Limit:</strong> Up to <strong>₹2,50,000/year</strong>.<br>
+        &bull; <strong>Process:</strong> Apply online at <a href="https://oasis.gov.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">oasis.gov.in</a>, print the submitted form, and submit it with documents to your school/college or BDO/PO office for verification.`;
+      }
+
+      // 7. Aikyashree specific
+      if (q.includes('aikyashree') || q.includes('wbmdfc') || q.includes('minority')) {
+        return `<strong>Aikyashree Scholarship (WBMDFC):</strong><br>
+        &bull; For WB domicile students from <strong>Buddhist, Christian, Jain, Muslim, Parsi, or Sikh</strong> communities.<br>
+        &bull; <strong>Post-Matric / TSP:</strong> &ge;50% marks, income &le; ₹2,00,000/yr.<br>
+        &bull; <strong>SVMCM (Minority):</strong> &ge;60% marks (HS/UG), income &le; ₹2,50,000/yr.<br>
+        &bull; Apply at <a href="https://wbmdfc.org/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">wbmdfc.org</a> (Helpline: 1800-120-2130).`;
+      }
+
+      // 8. Kanyashree specific
+      if (q.includes('kanyashree') || q.includes('k1') || q.includes('k2') || q.includes('k3')) {
+        return `<strong>Kanyashree Prakalpa (West Bengal):</strong><br>
+        &bull; <strong>K1:</strong> ₹1,000/yr for unmarried girls aged 13–18 in Classes 8–12.<br>
+        &bull; <strong>K2:</strong> ₹25,000 one-time grant at age 18 if unmarried &amp; studying.<br>
+        &bull; <strong>K3:</strong> ₹2,000–₹2,500/month for PG students (&ge;45% in UG), applied via <a href="https://svmcm.wb.gov.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">SVMCM portal</a>.<br>
+        &bull; <strong>Income Limit:</strong> &le; ₹1,20,000/yr. For K1/K2, contact your school/college nodal teacher (<a href="https://wbkanyashree.gov.in/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">wbkanyashree.gov.in</a>).`;
+      }
+
+      // 9. Renewal
+      if (q.includes('renew') || q.includes('renewal')) {
+        return `<strong>Scholarship Renewal Tips:</strong><br>
+        &bull; Always apply for renewal <strong>every year</strong> within the portal deadline—renewals are never automatic.<br>
+        &bull; <strong>SVMCM:</strong> Apply within 1 month of promotion with &ge;60% (HS/UG) or &ge;50% (PG) in the first attempt.<br>
+        &bull; <strong>PM-USP CSSS:</strong> Requires &ge;50% marks and &ge;75% attendance.<br>
+        &bull; <strong>INSPIRE SHE:</strong> Requires &ge;60% marks or &ge;7.0 GPA in first attempt.`;
+      }
+
+      // 10. Specific scholarship match by name
+      const matchedSch = SCHOLARSHIPS.find(s => q.includes(s.id) || q.includes(s.name.toLowerCase().split(' ')[0]));
+      if (matchedSch) {
+        return `<strong>${matchedSch.name}</strong> (${matchedSch.provider}):<br>
+        &bull; <strong>Benefit:</strong> ${matchedSch.amountLabel}<br>
+        &bull; <strong>Eligibility:</strong> ${matchedSch.levelLabel} &bull; ${matchedSch.marksNote} &bull; ${matchedSch.incomeLabel} &bull; ${matchedSch.domicileLabel}<br>
+        &bull; <strong>Key Documents:</strong> ${matchedSch.documents.slice(0, 3).join(', ')}<br>
+        &bull; <strong>Official Portal:</strong> <a href="${matchedSch.portalUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">${matchedSch.portalUrl}</a>`;
+      }
+
+      // Fallback helpful response
+      return `I can help with specific doubts! Try asking:<br>
+      &bull; <em>"Which scholarships am I eligible for?"</em> (uses your current Finder profile)<br>
+      &bull; <em>"What documents are needed for SVMCM / OASIS / Aikyashree?"</em><br>
+      &bull; <em>"Can I apply for two scholarships together?"</em><br>
+      &bull; <em>"How do I complete NSP OTR or Aadhaar NPCI seeding?"</em>`;
+    }
+
+    function renderChat() {
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = chatHistory.map(msg => {
+        if (msg.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-indigo-600 text-white px-4 py-2.5 text-sm shadow-sm">
+                ${escapeHtml(msg.text)}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <div class="max-w-[88%] sm:max-w-[78%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-slate-800 px-4 py-3 text-sm shadow-sm leading-relaxed">
+              ${msg.html}
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function sendChatMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      chatHistory.push({ role: 'user', text: trimmed });
+      const replyHtml = generateAIReply(trimmed);
+      chatHistory.push({ role: 'ai', html: replyHtml });
+      renderChat();
+    }
+
+    // ==================== MODALS & NAVIGATION ====================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ['finder', 'tracker', 'assistant'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`nav-${t}`).setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+      });
+      if (tabName === 'tracker') {
+        renderTracker();
+      } else if (tabName === 'assistant') {
+        renderChat();
+      }
+    }
+
+    function openDetailModal(id) {
+      const sch = SCHOLARSHIPS.find(s => s.id === id);
+      if (!sch) return;
+      activeModalScholarshipId = id;
+      const isTracked = trackedItems.some(t => t.id === id);
+
+      document.getElementById('modal-provider').textContent = sch.provider;
+      document.getElementById('modal-title').textContent = sch.name;
+      document.getElementById('modal-portal-link').href = sch.portalUrl;
+
+      const trackBtn = document.getElementById('modal-track-btn');
+      trackBtn.innerHTML = isTracked
+        ? `<i data-lucide="check" class="w-4 h-4"></i><span>Tracked (Click to Remove)</span>`
+        : `<i data-lucide="bookmark-plus" class="w-4 h-4"></i><span>Add to Tracker</span>`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-slate-600">${sch.summary}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div><span class="text-xs text-slate-500 block">Benefit Amount</span><strong class="text-slate-900">${sch.amountLabel}</strong></div>
+          <div><span class="text-xs text-slate-500 block">Eligible Levels</span><strong class="text-slate-900">${sch.levelLabel}</strong></div>
+          <div><span class="text-xs text-slate-500 block">Marks Requirement</span><strong class="text-slate-900">${sch.marksNote}</strong></div>
+          <div><span class="text-xs text-slate-500 block">Income Limit</span><strong class="text-slate-900">${sch.incomeLabel}</strong></div>
+          <div><span class="text-xs text-slate-500 block">Domicile</span><strong class="text-slate-900">${sch.domicileLabel}</strong></div>
+          <div><span class="text-xs text-slate-500 block">Category / Caste</span><strong class="text-slate-900">${sch.casteLabel}</strong></div>
+        </div>
+        <div>
+          <h4 class="font-semibold text-slate-900 mb-2">Required Documents</h4>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            ${sch.documents.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 text-xs text-indigo-900">
+          <strong>Renewal &amp; Helpline:</strong> ${sch.renewalRule} (Helpline: ${sch.helpline})
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+      activeModalScholarshipId = null;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTracker();
+      renderFinder();
+      renderTracker();
+      renderChat();
+
+      // Nav tabs
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Filter listeners
+      ['filter-level', 'filter-marks', 'filter-income', 'filter-domicile', 'filter-caste', 'filter-female', 'filter-pwd', 'filter-show-all', 'filter-sort']
+        .forEach(id => {
+          document.getElementById(id).addEventListener('input', renderFinder);
+          document.getElementById(id).addEventListener('change', renderFinder);
+        });
+      document.getElementById('filter-search').addEventListener('input', renderFinder);
+
+      // Reset filters
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        document.getElementById('filter-level').value = 'ug';
+        document.getElementById('filter-marks').value = '75';
+        document.getElementById('filter-income').value = '250000';
+        document.getElementById('filter-domicile').value = 'West Bengal';
+        document.getElementById('filter-caste').value = 'General';
+        document.getElementById('filter-female').checked = false;
+        document.getElementById('filter-pwd').checked = false;
+        document.getElementById('filter-show-all').checked = false;
+        document.getElementById('filter-search').value = '';
+        document.getElementById('filter-sort').value = 'match';
+        renderFinder();
+        showToast('Eligibility profile reset');
+      });
+
+      // Ask AI with profile
+      document.getElementById('btn-ask-ai-profile').addEventListener('click', () => {
+        switchTab('assistant');
+        sendChatMessage('Which scholarships am I eligible for based on my current profile?');
+      });
+
+      // Grid event delegation
+      document.getElementById('scholarship-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (btn.dataset.action === 'details') openDetailModal(id);
+        if (btn.dataset.action === 'track') toggleTrackScholarship(id);
+      });
+
+      // Detail modal controls
+      document.getElementById('modal-close').addEventListener('click', closeDetailModal);
+      document.getElementById('detail-modal').addEventListener('click', e => {
+        if (e.target.id === 'detail-modal') closeDetailModal();
+      });
+      document.getElementById('modal-track-btn').addEventListener('click', () => {
+        if (activeModalScholarshipId) {
+          toggleTrackScholarship(activeModalScholarshipId);
+          openDetailModal(activeModalScholarshipId);
+        }
+      });
+      document.getElementById('modal-ask-ai').addEventListener('click', () => {
+        const sch = SCHOLARSHIPS.find(s => s.id === activeModalScholarshipId);
+        closeDetailModal();
+        switchTab('assistant');
+        if (sch) sendChatMessage(`Tell me about ${sch.name}`);
+      });
+
+      // Tracker event delegation
+      const trackerList = document.getElementById('tracker-list');
+      trackerList.addEventListener('change', e => {
+        const docInput = e.target.closest('[data-tracker-doc]');
+        if (docInput) {
+          const item = trackedItems.find(t => t.id === docInput.dataset.trackerDoc);
+          if (item) {
+            item.docs[Number(docInput.dataset.docIdx)].done = docInput.checked;
+            saveTracker();
+            renderTracker();
+          }
+          return;
+        }
+        const fieldEl = e.target.closest('[data-tracker-field]');
+        if (fieldEl) {
+          const item = trackedItems.find(t => t.id === fieldEl.dataset.trackerId);
+          if (item) {
+            item[fieldEl.dataset.trackerField] = fieldEl.value;
+            saveTracker();
+            if (fieldEl.dataset.trackerField === 'stage') renderTracker();
+          }
+        }
+      });
+
+      trackerList.addEventListener('input', e => {
+        const fieldEl = e.target.closest('[data-tracker-field]');
+        if (fieldEl && fieldEl.dataset.trackerField !== 'stage') {
+          const item = trackedItems.find(t => t.id === fieldEl.dataset.trackerId);
+          if (item) {
+            item[fieldEl.dataset.trackerField] = fieldEl.value;
+            saveTracker();
+          }
+        }
+      });
+
+      trackerList.addEventListener('click', e => {
+        const rmBtn = e.target.closest('[data-remove-tracker]');
+        if (rmBtn) {
+          toggleTrackScholarship(rmBtn.dataset.removeTracker);
+        }
+      });
+
+      // Custom tracker modal
+      document.getElementById('btn-add-custom-tracker').addEventListener('click', () => {
+        document.getElementById('custom-modal').classList.remove('hidden');
+      });
+      ['custom-modal-close', 'custom-cancel'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('custom-modal').classList.add('hidden');
+        });
+      });
+      document.getElementById('custom-tracker-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('custom-name').value.trim();
+        const provider = document.getElementById('custom-provider').value.trim();
+        const amount = Number(document.getElementById('custom-amount').value) || 0;
+        const deadline = document.getElementById('custom-deadline').value;
+        const url = document.getElementById('custom-url').value.trim();
+        if (!name || !provider) return;
+
+        trackedItems.unshift({
+          id: 'custom-' + Date.now(),
+          name,
+          provider,
+          maxAnnualValue: amount,
+          amountLabel: `₹${amount.toLocaleString('en-IN')}/year`,
+          portalUrl: url,
+          stage: 'Saved',
+          appId: '',
+          deadline,
+          notes: '',
+          docs: [
+            { label: 'Marksheet & Bonafide Certificate', done: false },
+            { label: 'Income & Identity Proof', done: false },
+            { label: 'Bank Account Passbook', done: false }
+          ]
+        });
+        saveTracker();
+        renderTracker();
+        document.getElementById('custom-tracker-form').reset();
+        document.getElementById('custom-modal').classList.add('hidden');
+        showToast(`Added "${name}" to Tracker`);
+      });
+
+      // AI Assistant form & quick prompts
+      document.getElementById('chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        sendChatMessage(input.value);
+        input.value = '';
+      });
+      document.querySelectorAll('.quick-prompt').forEach(btn => {
+        btn.addEventListener('click', () => sendChatMessage(btn.dataset.prompt));
+      });
+      document.getElementById('btn-clear-chat').addEventListener('click', () => {
+        chatHistory = [chatHistory[0]];
+        renderChat();
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
